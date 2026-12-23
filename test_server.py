@@ -13,8 +13,8 @@ import server  # noqa: E402  (reads DATA_DIR at import)
 
 GOOD = {
     "interval": 20,
-    "layouts": [{"id": "wall", "name": "Wall", "hosts": ["nuc", "dozor"]}],
-    "rotation": [{"host": "nuc"}, {"layout": "wall"}, {"layout": "all"}],
+    "layouts": [{"id": "wall", "name": "Wall", "hosts": ["bravo", "charlie"]}],
+    "rotation": [{"host": "bravo"}, {"layout": "wall"}, {"layout": "all"}],
 }
 
 
@@ -48,7 +48,7 @@ class ServerTest(unittest.TestCase):
         saved = json.loads(self.req("GET", "/api/config")[1])
         self.assertEqual(saved["interval"], 20)
         self.assertEqual(saved["layouts"], GOOD["layouts"])
-        self.assertEqual([h["id"] for h in saved["hosts"]], ["almaz", "nuc", "dozor", "buran", "kvant"])
+        self.assertEqual([h["id"] for h in saved["hosts"]], ["alpha", "bravo", "charlie", "delta", "echo"])
 
     def test_etag_gives_304(self):
         etag = self.req("GET", "/api/config")[2]["ETag"]
@@ -62,7 +62,7 @@ class ServerTest(unittest.TestCase):
             {**GOOD, "rotation": []},
             {**GOOD, "rotation": [{"host": "nope"}]},
             {**GOOD, "rotation": [{"layout": "missing"}]},
-            {**GOOD, "layouts": [{"id": "all", "name": "x", "hosts": ["nuc"]}]},
+            {**GOOD, "layouts": [{"id": "all", "name": "x", "hosts": ["bravo"]}]},
             {**GOOD, "layouts": [{"id": "a", "name": "x", "hosts": []}]},
             {**GOOD, "layouts": [{"id": "a", "name": "x", "hosts": ["nope"]}]},
         ]
