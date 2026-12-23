@@ -11,7 +11,7 @@ A kiosk page at `glances.subcult.tv` that shows each homelab host's Glances web 
 - show a chosen subset (a saved layout)
 - rotate through any mix of these on a timer
 
-Settings are edited in the page and saved on almaz, so a phone can change what the wall screen shows.
+Settings are edited in the page and saved on the edge server, so a phone can change what the wall screen shows.
 
 ## Goals
 
@@ -29,10 +29,10 @@ Settings are edited in the page and saved on almaz, so a phone can change what t
 
 ## Constraints found
 
-- Each host's Glances is reached through a Caddy site on almaz (`/opt/server/management/config/caddy/sites/`) that sent `X-Frame-Options DENY`. The change is `Content-Security-Policy: frame-ancestors https://glances.subcult.tv`.
-- Glances backends accept only almaz (firewall), so the viewer is served through almaz's Caddy, via the existing Cloudflare tunnel wildcard `*.subcult.tv`.
+- Each host's Glances is reached through a Caddy site on the edge server that sent `X-Frame-Options DENY`. The change is `Content-Security-Policy: frame-ancestors https://glances.subcult.tv`.
+- Glances backends accept only the edge server (firewall), so the viewer is served through its Caddy, via the existing Cloudflare tunnel wildcard `*.subcult.tv`.
 - Authelia (`two_factor` for the Glances hosts) stays. A kiosk signs in once with "remember me" (one month).
-- Hosts in scope: almaz, nuc, dozor, buran, kvant.
+- Hosts in scope: five machines (the edge server, the second host, the monitoring host, the CI runner and the production server).
 
 ## Approaches
 
@@ -40,7 +40,7 @@ Settings are edited in the page and saved on almaz, so a phone can change what t
 2. Draw own tiles from the Glances REST API. Compact and fully styled, but it is a second dashboard to build and maintain, and it needs the API proxied per host.
 3. HTMX with server-rendered fragments. Swapping fragments would destroy iframes and reload them, which is the behaviour to avoid.
 
-Settings storage: a small server on almaz saves `config.json` (chosen), rather than browser storage, so any device can edit what the kiosk shows.
+Settings storage: a small service on the edge server saves `config.json` (chosen), rather than browser storage, so any device can edit what the kiosk shows.
 
 ## Design
 
